@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monito - Pet Adoption</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #003459;
+            --secondary-color: #00A7E7;
+            --accent-color: #FFF8E7;
+            --text-color: #667479;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .navbar {
+            background: var(--accent-color) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: #F7DBA7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .nav-link {
+            color: var(--primary-color) !important;
+            font-weight: 500;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE5B4 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--primary-color);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 52px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            max-width: 500px;
+        }
+
+        /* Section Headers */
+        .section-title {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-color);
+            font-size: 14px;
+        }
+
+        /* Pet Cards */
+        .pet-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .pet-info {
+            padding: 20px;
+        }
+
+        .pet-info h3 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .pet-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-size: 12px;
+        }
+
+        .pet-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 14px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .product-meta {
+            font-size: 12px;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .gift-badge {
+            background: #FF6B6B;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Adoption Banner */
+        .adoption-banner {
+            background: linear-gradient(135deg, #FFE5B4 0%, #FFD19A 100%);
+            padding: 60px 0;
+            border-radius: 30px;
+            margin: 80px 0;
+        }
+
+        .adoption-banner h2 {
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .adoption-banner p {
+            font-size: 16px;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .adoption-banner img {
+            width: 100%;
+            border-radius: 20px;
+            max-width: 450px;
+        }
+
+        /* Sellers Section */
+        .seller-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .seller-logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* Knowledge Cards */
+        .knowledge-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .knowledge-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .knowledge-info {
+            padding: 20px;
+        }
+
+        .knowledge-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .knowledge-info h3 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .knowledge-info p {
+            color: var(--text-color);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--primary-color);
+            padding: 60px 0;
+            border-radius: 30px;
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .newsletter h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .newsletter input {
+            border-radius: 25px;
+            padding: 15px 20px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent-color);
+            padding: 60px 0 30px;
+        }
+
+        footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: var(--text-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .hero-section::after {
+                display: none;
+            }
+
+            .adoption-banner h2 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .newsletter h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <!-- <div class="logo-circle">M</div>
+                <span>Monito</span> -->
+                <img src="img/Frame.png" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#category">Category</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <input type="text" class="form-control d-none d-lg-block" placeholder="Search..." style="border-radius: 25px; width: 200px;">
+                    <button class="btn btn-primary-custom">Join the community</button>
+                    <span class="d-none d-lg-block">🌐 VND <i class="fas fa-chevron-down"></i></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content mb-4 mb-lg-0">
+                    <h1>One More Friend<br>Thousands More Fun!</h1>
+                    <p>Having a pet means you have more joy, a new friend, a happy person who will always be with you to have fun. We have 200+ different pets that can meet your needs!</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button class="btn btn-secondary-custom"><i class="fas fa-play"></i> View Intro</button>
+                        <button class="btn btn-primary-custom">Explore Now</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image text-center">
+                    <img src="img/Frame 146 (1).png" alt="Hero">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section class="py-5" id="category">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <div>
+                    <p class="section-subtitle">Whats new?</p>
+                    <h2 class="section-title">Take A Look At Some Of Our Pets</h2>
+                </div>
+                <button class="btn btn-secondary-custom">View more <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="row">
+                <!-- Pet 1 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 2.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO231 - Pomeranian White</h3>
+                            <div class="pet-details">
+                                <span>Gene: Male</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">6.900.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 2 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 3.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO502 - Poodle Tiny Yellow</h3>
+                            <div class="pet-details">
+                                <span>Gene: Female</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">3.900.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 3 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 4.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO102 - Poodle Tiny Sepia</h3>
+                            <div class="pet-details">
+                                <span>Gene: Male</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">4.000.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 4 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/Frame 7.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO512 - Alaskan Malamute Grey</h3>
+                            <div class="pet-details">
+                                <span>Gene: Male</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">8.900.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 5 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 5.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO231 - Pembroke Corgi Cream</h3>
+                            <div class="pet-details">
+                                <span>Gene: Male</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">7.900.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 6 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 6.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO502 - Pembroke Corgi Tricolor</h3>
+                            <div class="pet-details">
+                                <span>Gene: Female</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">9.000.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 7 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 7.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO231 - Pomeranian White</h3>
+                            <div class="pet-details">
+                                <span>Gene: Female</span>
+                                <span>• Age: 02 months</span>
+                            </div>
+                            <div class="pet-price">6.500.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 8 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="pet-card">
+                        <img src="img/image 8.png" alt="Pet">
+                        <div class="pet-info">
+                            <h3>MO512 - Poodle Tiny Grey</h3>
+                            <div class="pet-details">
+                                <span>Gene: Male</span>
+                                <span>• Age: 03 months</span>
+                            </div>
+                            <div class="pet-price">5.000.000 VND</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Second Banner -->
+    <div class="container">
+        <div class="adoption-banner">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+                        <img src="img/horizontal-shot-adult-girl-jeans-overalls-kissing-cute-puppy-while-raising-it-air-young-girl-being-love-with-her-dog-clothed-trendy-jumper-display-affection 3.png" alt="Banner">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2>One More Friend<br>Thousands More Fun!</h2>
+                        <p>Having a pet means you have more joy, a new friend, a happy person who will always be with you to have fun. We have 200+ different pets that can meet your needs!</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button class="btn btn-secondary-custom"><i class="fas fa-play"></i> View Intro</button>
+                            <button class="btn btn-primary-custom">Explore Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <div>
+                    <p class="section-subtitle">Hard to choose right products for your pets?</p>
+                    <h2 class="section-title">Our Products</h2>
+                </div>
+                <button class="btn btn-secondary-custom">View more <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-0.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Reflex Plus Adult Cat Food Salmon</h3>
+                            <div class="product-meta">
+                                Product: Pet Food<br>
+                                Size: 385gm
+                            </div>
+                            <div class="product-price">140.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Toy & Shaker</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-1.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Reflex Plus Adult Cat Food</h3>
+                            <div class="product-meta">
+                                Product: Pet Food<br>
+                                Size: 1.5kg
+                            </div>
+                            <div class="product-price">165.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Food</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-2.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Cat scratching ball toy kitten</h3>
+                            <div class="product-meta">
+                                Product: Pet Toy<br>
+                                Size: Small
+                            </div>
+                            <div class="product-price">1.100.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Toy & Shaker</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-3.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Cute Pet Cat Warm Nest</h3>
+                            <div class="product-meta">
+                                Product: Pet Bed<br>
+                                Size: Large
+                            </div>
+                            <div class="product-price">410.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Food</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-4.png" alt="Product">
+                        <div class="product-info">
+                            <h3>NaturVet Dogs - Omega-Gold</h3>
+                            <div class="product-meta">
+                                Product: Pet Food<br>
+                                Size: 385gm
+                            </div>
+                            <div class="product-price">350.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Toy & Shaker</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/image 2-0.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Costumes Fashion Pet Carrier</h3>
+                            <div class="product-meta">
+                                Product: Pet Carrier<br>
+                                Size: Small
+                            </div>
+                            <div class="product-price">500.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Food</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 7 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/image 2-1.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Costumes Chicken Drumstick</h3>
+                            <div class="product-meta">
+                                Product: Pet Costume<br>
+                                Size: Small
+                            </div>
+                            <div class="product-price">400.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Toy & Shaker</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 8 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="img/Frame 7-5.png" alt="Product">
+                        <div class="product-info">
+                            <h3>Plush Pet Toy</h3>
+                            <div class="product-meta">
+                                Product: Pet Toy<br>
+                                Size: Small
+                            </div>
+                            <div class="product-price">250.000 VND</div>
+                            <span class="gift-badge"><i class="fas fa-gift"></i> Free Food</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sellers Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <div>
+                    <p class="section-subtitle">Proud to be part of</p>
+                    <h2 class="section-title">Pet Sellers</h2>
+                </div>
+                <button class="btn btn-secondary-custom">View all sellers <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 34.png" alt=""></div>
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 35.png" alt=""></div>
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 36.png" alt=""></div>
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 37.png" alt=""></div>
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 38.png" alt=""></div>
+                <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 39.png" alt=""></div>
+                <!-- <div class="col-6 col-md-3 col-lg-2 seller-logo"><img src="img/Frame 34.png" alt=""></div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Adoption Banner -->
+    <div class="container">
+        <div class="adoption-banner">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h2><i class="fas fa-paw"></i> Adoption<br>We Need Help. So Do They.</h2>
+                        <p>Adopt a pet and give it a home, it will love you back unconditionally.</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button class="btn btn-primary-custom">Adopt Now</button>
+                            <button class="btn btn-secondary-custom"><i class="fas fa-play"></i> View Intro</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="img/pngegg (4) 1.png" alt="Adoption">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Knowledge Section -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <div>
+                    <p class="section-subtitle">You already know?</p>
+                    <h2 class="section-title">Useful Pet Knowledge</h2>
+                </div>
+                <button class="btn btn-secondary-custom">View more <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="row">
+                <!-- Article 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="knowledge-card">
+                        <img src="img/Frame 7-6.png" alt="Knowledge">
+                        <div class="knowledge-info">
+                            <span class="knowledge-tag">Pet knowledge</span>
+                            <h3>What is a Pomeranian? How to Identify Pomeranian Dogs</h3>
+                            <p>The Pomeranian, also known as the Pomeranian (Pom dog), is always in the top of the cutest pets...</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Article 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="knowledge-card">
+                        <img src="img/image 3-0.png" alt="Knowledge">
+                        <div class="knowledge-info">
+                            <span class="knowledge-tag">Pet knowledge</span>
+                            <h3>Dog Diet You Need To Know</h3>
+                            <p>Dividing a dog's diet may seem simple at first, but there are some rules you should know...</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Article 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="knowledge-card">
+                        <img src="img/image 3-1.png" alt="Knowledge">
+                        <div class="knowledge-info">
+                            <span class="knowledge-tag">Pet knowledge</span>
+                            <h3>Why Dogs Bite and Destroy Furniture</h3>
+                            <p>Dog bites are common during development. However, no one wants to see their furniture destroyed...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <div class="container">
+        <div class="newsletter">
+            <div class="container">
+                <h2>Register Now So You Don't Miss<br>Our Programs</h2>
+                <form class="row g-3 justify-content-center">
+                    <div class="col-12 col-md-6">
+                        <input type="email" class="form-control" placeholder="Enter your Email" required>
+                    </div>
+                    <div class="col-12 col-md-auto">
+                        <button type="submit" class="btn btn-primary-custom w-100">Subscribe Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3 mb-4">
+                    <h5>Home</h5>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <h5>Category</h5>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <h5>About</h5>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <h5>Contact</h5>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <div class="social-icons mb-3">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="text-muted mb-2">© 2025 Monito. All rights reserved.</p>
+                <div>
+                    <a href="#" class="d-inline-block mx-2">Terms of Service</a>
+                    <a href="#" class="d-inline-block mx-2">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
